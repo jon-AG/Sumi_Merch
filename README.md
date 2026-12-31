@@ -1,3 +1,4 @@
+![Sumi](assets/sumi.gif)
 # Sumi Merch Tracker
 
 An automated merchandise tracker for Sakurasawa Sumi that monitors
