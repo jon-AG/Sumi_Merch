@@ -1,216 +1,222 @@
-# Sumi\_Merch
+# Sumi Merch Tracker
+
+An automated merchandise tracker for Sakurasawa Sumi that monitors
+GoodsRepublic for new listings, price changes, restocks, and availability.
+
+## Features
+
+- Automatic merchandise discovery
+- Dynamic pagination
+- In-stock and out-of-stock tracking
+- Price change history
+- Price drop and increase indicators
+- Interactive HTML dashboard
+- Gallery and table views
+- Search, sorting, and filtering
+- CSV export
+- Headless and visible browser modes
+- Persistent inventory history
 
-**Checks for New Sumi Merch!**
+## Requirements
 
+- Python 3.10 or newer
+- Google Chrome or Microsoft Edge
+- Internet connection
+- Playwright (installed automatically by Setup.bat)
 
+## Quick Start — Windows
 
-SUMI MERCH TRACKER — Windows
+1. Clone or download this repository.
+2. Install [Python](https://www.python.org/downloads/) if needed.
+3. Run `Setup.bat` to install dependencies and prepare the dashboard.
+4. Run `Update.bat` to scan for merchandise.
+5. Open `index.html` to view the dashboard.
 
+The dashboard automatically opens after a successful scan.
 
+To watch the browser during a scan, run `Update-Visible.bat` instead.
 
-QUICK START
+## Project Structure
 
-1\. Extract this ZIP into a normal folder. Do not run files from inside the ZIP.
+| File | Description |
+| --- | --- |
+| `tracker.py` | Browser automation, HTML parsing, and inventory management |
+| `dashboard_template.html` | Dashboard layout and functionality |
+| `products.json` | Persistent merchandise database |
+| `index.html` | Generated interactive dashboard |
+| `Setup.bat` | Dependency installation and initial setup |
+| `Update.bat` | Headless merchandise scan |
+| `Update-Visible.bat` | Merchandise scan with a visible browser |
 
-2\. Install Python 3.10+ from https://www.python.org/downloads/ if needed.
+## How It Works
 
-&#x20;  Have Google Chrome or Microsoft Edge installed.
+The tracker uses Playwright to navigate GoodsRepublic through Chrome or
+Edge.
 
-3\. Double-click Setup.bat once. This installs Playwright (internet required)
+1. Load the previously saved merchandise database.
+2. Open a temporary browser session.
+3. Retrieve and parse the first search results page.
+4. Dynamically determine the total number of results and pages.
+5. Navigate through all remaining pages.
+6. Validate the collected inventory.
+7. Compare new results against the saved database.
+8. Update merchandise availability and price history.
+9. Generate the updated HTML dashboard.
 
-&#x20;  and prepares the dashboard. No separate browser download is needed.
+Temporary browser profiles and HTML snapshots are cleaned up automatically
+after a normal scan.
 
-4\. Double-click Update.bat whenever you want a fresh scan.
+## Merchandise Tracking
 
-&#x20;  Chrome (or Edge if Chrome cannot launch) runs headlessly, without opening
+Each product is tracked using its unique GoodsRepublic product ID.
 
-&#x20;  a visible browser window. The tracker navigates each page in order, saves
+The database records:
 
-&#x20;  each page's rendered HTML temporarily, and parses that local copy.
+- Product ID
+- Product name
+- Thumbnail URL
+- Product link
+- Latest known USD price
+- Condition
+- First-seen date
+- Last in-stock date
+- Restock date
+- Availability status
+- Price history
 
-&#x20;  After a successful scan, index.html opens in your default browser.
+First seen refers to when the tracker first discovered an item, not when
+GoodsRepublic originally listed it.
 
-&#x20;  To watch the browser during a scan, run Update-Visible.bat instead.
+## Price History
 
-5\. To view the last scan without visiting the shop, open index.html.
+The tracker records the initial observed price and every subsequent price
+change detected during a successful scan.
 
+- A red downward arrow indicates the most recent price drop.
+- A blue upward arrow indicates the most recent price increase.
+- Unchanged prices do not create duplicate history entries.
+- Price history dropdowns appear only when multiple prices are recorded.
+- Previous prices are preserved when prices increase or decrease again.
 
+Users can filter the dashboard by:
 
-UPGRADING FROM THE OLD TRACKER
+- Price changed this scan
+- Price dropped this scan
 
-This ZIP contains only program files: products.json and index.html are
+Price changes that occurred before tracking began cannot be recovered.
 
-not bundled, so you can extract over your existing SumiMerchTracker folder
+## Inventory Safety
 
-without overwriting inventory history. Back up products.json first and run
+Inventory updates are only applied after a complete and validated scan.
 
-Update.bat (or Setup.bat if browser support has not been installed). On a
+The tracker checks for:
 
-fresh installation, Setup.bat creates the initial database and dashboard.
+- Missing or incomplete pages
+- Duplicate product IDs
+- Unexpected pagination changes
+- Incorrect result counts
+- Invalid product data
+- HTTP errors and access restrictions
 
+If a scan fails, the previous inventory is preserved.
 
+Previously tracked products that disappear from the complete search
+results are marked as presumed out of stock rather than deleted.
 
-BROWSER BEHAVIOR
+Restocked products retain their original first-seen dates and price history.
 
-\- The tracker no longer uses Python HTTP requests to fetch search pages.
+## Browser Behavior
 
-\- Incomplete thumbnail, product name, or product link metadata no longer
+Headless mode is enabled by default.
 
-&#x20; stops an otherwise valid product listing. Known details are preserved
+The tracker runs Chrome or Edge using a separate temporary browser session
+without accessing existing browser profiles, cookies, or open tabs.
 
-&#x20; (or shown as unavailable), with a warning on the listing. The full result
+The default delay between page navigations is three seconds, with a
+minimum of two seconds.
 
-&#x20; count, IDs, inventory filter, page numbers and price checks still apply.
+If GoodsRepublic denies access or returns an error, the tracker stops
+without attempting to bypass access restrictions.
 
-\- It runs your installed Chrome or Edge in a separate headless browser
+If HTML parsing fails, `last_failed_page.html` is retained for
+troubleshooting.
 
-&#x20; session by default, without taking over your existing tabs, profile, or
+## Optional Commands
 
-&#x20; cookies. Update-Visible.bat selects the optional visible browser mode.
+Run these commands from the project directory.
 
-\- Each page is saved temporarily as page\_0001.html, page\_0002.html, etc.
+### Standard headless scan
 
-&#x20; in the Windows temporary folder. The files and their directory are
+```bash
+python tracker.py
+```
 
-&#x20; removed automatically after a normal scan, error, or Ctrl+C cancellation.
+### Visible browser scan
 
-&#x20; If a page cannot be parsed, last\_failed\_page.html is kept separately for
+```bash
+python tracker.py --visible
+```
 
-&#x20; troubleshooting. It can be deleted afterward.
+### Select Chrome
 
-&#x20; A forced process termination may leave temporary files behind.
+```bash
+python tracker.py --browser chrome
+```
 
-\- It waits at least two seconds between page navigations (three by default).
+### Select Edge
 
-\- A website may still block automated browser visits, including headless
+```bash
+python tracker.py --browser edge
+```
 
-&#x20; visits. The tracker stops on
+### Increase navigation delay
 
-&#x20; HTTP errors (including 403/429), missing result markup, unexpected
+```bash
+python tracker.py --delay 5
+```
 
-&#x20; redirects, or invalid pages. It does not retry or solve access challenges.
+### Regenerate dashboard without scanning
 
-\- No credentials or existing browser profile access is needed.
+```bash
+python tracker.py --render-only
+```
 
+### Inspect a saved HTML page
 
+```bash
+python tracker.py --inspect-html "page1.html"
+```
 
-WHAT IT TRACKS
+### Import previously saved HTML pages
 
-\- Each distinct product ID, full name, thumbnail URL, latest known USD price,
+```bash
+python tracker.py --html-files "page1.html" "page2.html"
+```
 
-&#x20; first-seen date, last-seen-in-stock date, status, and linked product page.
+## Data Persistence
 
-\- Price history stores the initial observed price and subsequent changes
+`products.json` stores the merchandise database and tracking history.
 
-&#x20; with the successful scan timestamp. Unchanged prices are not duplicated.
+Do not delete this file unless you intend to reset all tracking data.
 
-&#x20; A red down arrow indicates the most recent drop; a blue up arrow indicates
+Backing up this file is recommended before upgrading or modifying the
+tracker.
 
-&#x20; the most recent increase. The indicator stays until the next change and
+## Testing and Limitations
 
-&#x20; its tooltip shows the date.
+Pagination, inventory validation, price history, and temporary file
+cleanup have been tested using simulated browser pages.
 
-\- The Price history dropdown appears only when an item has multiple saved
+Live website changes or access restrictions may affect scanning.
 
-&#x20; price points, in both gallery and table views. Every increase and decrease
+Product images are loaded from GoodsRepublic and may become unavailable
+if the original images are removed.
 
-&#x20; remains in the history. Filter Price changed this scan or Price dropped
+## Future Development
 
-&#x20; this scan to see recent changes.
-
-\- On upgrading, the previous saved price becomes the baseline on the next
-
-&#x20; successful scan. The tracker cannot recover earlier unrecorded changes.
-
-&#x20; A retained sold-out price has no reliable observation date, so its
-
-&#x20; legacy baseline is marked date unknown.
-
-\- The gallery defaults to available listings. Switch to All tracked or Out
-
-&#x20; of stock to see older unavailable listings, or filter New / Restocked.
-
-\- Dates use your browser's time zone. First seen means first discovered by
-
-&#x20; this tracker, not the date GoodsRepublic originally listed the product.
-
-\- Images use the shop's thumbnail URLs and load in your browser as needed;
-
-&#x20; images require internet access and may disappear if the shop removes them.
-
-
-
-INVENTORY SAFETY
-
-The tracker detects the page count at every scan, uses the site's in-stock
-
-filter, and checks each listing for the sold-out HTML label. New sold-out
-
-listings are excluded. Previously available listings remain in the database
-
-if they sell out or go missing from the full result set. A missing search
-
-result is treated as presumed out of stock, not proof that it is unavailable.
-
-Restocked products keep their original first-seen date.
-
-
-
-No inventory changes are committed unless the scan is complete, each page
-
-is distinct, and the number of unique listings matches the site result count.
-
-The prior inventory remains if any page is incomplete, blocked, duplicated,
-
-or has unexpected markup.
-
-
-
-FILES
-
-tracker.py              Browser scanner and database updater
-
-dashboard\_template.html Dashboard layout (source)
-
-products.json           Persistent inventory, generated by the tracker
-
-index.html              Self-contained dashboard, generated by the tracker
-
-Setup.bat               Installs browser support and checks Python
-
-Update.bat              Headless browser scan and open dashboard
-
-Update-Visible.bat      Visible browser scan and open dashboard
-
-
-
-OPTIONAL COMMANDS (Command Prompt, from this folder)
-
-py -3 tracker.py --visible
-
-py -3 tracker.py --browser chrome
-
-py -3 tracker.py --browser edge
-
-py -3 tracker.py --delay 5
-
-py -3 tracker.py --render-only
-
-py -3 tracker.py --inspect-html "page1.html"
-
-py -3 tracker.py --html-files "page1.html" "page2.html" ... (all pages in order)
-
-
-
-TESTING
-
-The previous HTML parser and inventory validation are retained. Browser capture logic,
-
-temporary-file cleanup, and complete scan validation were exercised against
-
-mock browser pages. Actual browser launch, Windows behavior, and a live
-
-GoodsRepublic scan have not been verified here.
-
-
-
+- GitHub Actions automation
+- GitHub Pages dashboard hosting
+- Additional merchandise websites
+- Combined multi-store dashboard
+- Filtering by source website
+- Cross-store price comparisons
