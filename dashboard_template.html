@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://goodsrepublic.com https://*.goodsrepublic.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Sumi · Merch tracker</title>
+<style>
+:root{color-scheme:light;--bg:#f7f4f2;--paper:#fff;--ink:#2d2528;--sub:#796e73;--line:#e8e0df;--pink:#b65371;--pinksoft:#f7e5eb;--green:#357658;--greensoft:#e6f4eb;--drop:#b72742;--dropbg:#fce8ed;--rise:#365f88;--risebg:#e7eff8;--shadow:0 4px 18px #3b202509;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
+header{background:#fff;border-bottom:1px solid var(--line)}.head{max-width:1480px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 32px}.brand{display:flex;align-items:center;gap:13px}.mark{width:42px;height:42px;border-radius:14px;background:var(--pinksoft);display:grid;place-items:center;color:var(--pink);font-size:25px}.brand h1{font-size:21px;letter-spacing:-.5px;line-height:1.2;margin:0}.brand p{margin:4px 0 0;color:var(--sub);font-size:12px}.source-link{font-size:13px;color:var(--pink);font-weight:600;text-decoration:none;white-space:nowrap}.source-link:hover{text-decoration:underline}
+main{max-width:1480px;margin:auto;padding:30px 32px 56px}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}.heading h2{margin:0;font-size:30px;letter-spacing:-1px}.heading p{margin:5px 0 0;color:var(--sub)}.stamp{text-align:right;font-size:12px;color:var(--sub);white-space:nowrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}.stat span{display:block;font-size:12px;color:var(--sub);font-weight:600}.stat strong{font-size:28px;line-height:1.25;font-variant-numeric:tabular-nums;display:block;margin-top:4px}.stat.in strong{color:var(--green)}.stat.new strong{color:var(--pink)}
+.toolbar{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;box-shadow:var(--shadow)}.input,.select{height:42px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:0 12px;min-width:0}.input{flex:1;min-width:200px}.select{max-width:100%}.segmented{display:flex;gap:3px;border-radius:10px;padding:3px;background:#f4efef}.segmented button{border:0;background:transparent;color:var(--sub);font-weight:600;font-size:13px;min-height:35px;padding:6px 11px;border-radius:7px}.segmented button[aria-pressed=true]{background:white;color:var(--pink);box-shadow:0 1px 5px #43242c16}.secondary{border:1px solid var(--line);border-radius:9px;background:white;padding:9px 13px;font-weight:600;color:var(--sub)}.secondary:hover,.input:focus,.select:focus{outline:2px solid #df9fb3;outline-offset:0}.summary{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:16px 2px 12px;color:var(--sub);font-size:13px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}.product{border:1px solid var(--line);background:var(--paper);border-radius:15px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:border .15s,transform .15s}.product:hover{border-color:#d8a0b1;transform:translateY(-2px)}.media{position:relative;display:flex;align-items:center;justify-content:center;background:#fff;aspect-ratio:1/1;overflow:hidden;text-decoration:none;border-bottom:1px solid #f0ebea}.media img{width:100%;height:100%;object-fit:contain;padding:10px}.media .fallback{display:grid;place-items:center;text-align:center;color:var(--sub);font-size:12px;padding:20px;position:absolute;inset:0;z-index:0}.media img{z-index:1;background:#fff;position:relative}.media img[hidden]{display:none}.pill{display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px;font-size:11px;font-weight:700;padding:4px 8px;line-height:1.2}.pill.on{background:var(--greensoft);color:var(--green)}.pill.off{background:#ece8e9;color:#776d71}.pill.new,.pill.restocked{background:var(--pinksoft);color:var(--pink)}.tags{display:flex;gap:5px;flex-wrap:wrap}.media .tags{position:absolute;top:9px;left:9px;z-index:2}.product.off .media img{opacity:.50;filter:saturate(.55)}.product.off .name{color:#71666a}.details{padding:13px 13px 15px;display:flex;flex-direction:column;gap:8px;flex:1}.name{font-size:13px;font-weight:650;line-height:1.42;text-decoration:none;display:block;min-height:37px;overflow-wrap:anywhere}.name:hover{text-decoration:underline;color:var(--pink)}.price-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.price{font-size:22px;font-weight:750;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.condition{font-size:11px;color:var(--sub)}.dateblock{margin-top:auto;padding-top:8px;border-top:1px solid #eee8e7;display:grid;gap:5px;font-size:11px;color:var(--sub)}.dateblock div{display:flex;justify-content:space-between;gap:4px}.dateblock time{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}.reason{font-size:11px;color:var(--sub)}
+.table-wrap{border:1px solid var(--line);border-radius:14px;background:white;overflow:auto;box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;min-width:780px;text-align:left}th{background:#fbf8f8;color:var(--sub);font-size:12px;padding:13px 12px;white-space:nowrap;text-align:left}td{border-top:1px solid #eee8e7;padding:10px 12px;font-size:13px}td .name{min-height:0}.thumb{display:block;width:66px;height:66px;object-fit:contain;border:1px solid #eee8e7;border-radius:8px;background:white}.table-wrap tr.off .thumb{opacity:.55;filter:saturate(.6)}.table-wrap td.price{font-size:16px}.table-wrap .date{white-space:nowrap;color:var(--sub);font-size:12px}.empty{padding:60px 24px;text-align:center;background:white;border:1px dashed #dfd0d4;border-radius:15px;color:var(--sub)}.empty h3{color:var(--ink);margin:0 0 8px}.more{display:block;margin:22px auto 0;padding:10px 24px;border-radius:9px;background:#fff;color:var(--pink);font-weight:650;border:1px solid #e4c4cf}.more:hover{background:var(--pinksoft)}.footer{font-size:12px;color:var(--sub);margin-top:24px;text-align:center}
+[hidden]{display:none!important}@media(max-width:800px){.head{padding:16px}.source-link{font-size:12px}main{padding:22px 16px 40px}.stats{grid-template-columns:repeat(2,1fr)}.heading{display:block}.stamp{text-align:left;margin-top:8px}.gallery{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}.toolbar{align-items:stretch}.input{flex-basis:100%}.details{padding:10px}.name{font-size:12px}.price{font-size:19px}.stat{padding:13px}}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#211e20;--paper:#2b272a;--ink:#f5eef0;--sub:#b8a9af;--line:#453b40;--pink:#f2a9bf;--pinksoft:#53303e;--green:#9adbb7;--greensoft:#294739;--drop:#ff9aab;--dropbg:#512b36;--rise:#adcefb;--risebg:#2d4056;--shadow:none}header,.toolbar,.stat,.product,.table-wrap,.empty,.more,.input,.select,.secondary,.segmented button[aria-pressed=true]{background:var(--paper)}.segmented,th{background:#382f33}.dateblock,td,.media{border-color:var(--line)}.product.off .name{color:var(--sub)}.pill.off{background:#473e42;color:#d0c6ca}}
+
+.price-main{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;min-width:0}
+.price-change{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:750;border-radius:6px;padding:3px 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price-change.drop{color:var(--drop);background:var(--dropbg)}
+.price-change.rise{color:var(--rise);background:var(--risebg)}
+.price-change .arrow{font-size:13px;line-height:1;font-weight:850}
+.price-history{border:1px solid var(--line);border-radius:8px;font-size:12px;min-width:0}
+.price-history summary{padding:7px 9px;cursor:pointer;color:var(--sub);font-size:12px;font-weight:650;line-height:1.3}
+.price-history summary:hover{color:var(--pink)}
+.price-history summary:focus-visible{outline:2px solid var(--pink);outline-offset:2px;border-radius:6px}
+.price-history[open] summary{border-bottom:1px solid var(--line);color:var(--ink)}
+.history-list{max-height:230px;overflow:auto;padding:2px 8px}
+.history-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:5px;padding:8px 1px;border-bottom:1px solid var(--line)}
+.history-entry:last-child{border-bottom:none}
+.history-date{font-size:11px;color:var(--sub);overflow-wrap:anywhere}
+.history-value{font-size:13px;font-weight:650;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.history-delta{font-size:11px;text-align:right;font-variant-numeric:tabular-nums}
+.history-delta.drop{color:var(--drop)}.history-delta.rise{color:var(--rise)}
+.table-wrap .price-history{margin-top:6px;min-width:135px;max-width:270px;font-weight:400}
+.table-wrap .price-main .price{font-size:16px}
+
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><div class="mark" aria-hidden="true">✿</div><div><h1>Sumi merch tracker</h1><p>GoodsRepublic collection</p></div></div><a class="source-link" href="https://goodsrepublic.com/product/text_search.html?q=Sakurasawa%20Sumi&amp;p=1" target="_blank" rel="noopener noreferrer">View source ↗</a></div></header>
+<main>
+<div class="heading"><div><h2>Your merchandise watchlist</h2><p>Browse available items and track the ones that sell out.</p></div><div class="stamp" id="stamp">No successful scan yet</div></div>
+<div class="stats"><div class="stat"><span>Total tracked</span><strong id="statTotal">0</strong></div><div class="stat in"><span>In stock</span><strong id="statIn">0</strong></div><div class="stat"><span>Out of stock</span><strong id="statOut">0</strong></div><div class="stat new"><span>New this scan</span><strong id="statNew">0</strong></div></div>
+<div class="toolbar">
+<input class="input" type="search" id="search" placeholder="Search merchandise…" aria-label="Search products">
+<select class="select" id="status" aria-label="Stock status"><option value="in_stock">In stock</option><option value="all">All tracked</option><option value="out_of_stock">Out of stock</option><option value="new">New this scan</option><option value="restocked">Restocked this scan</option><option value="price_changed">Price changed this scan</option><option value="price_dropped">Price dropped this scan</option></select>
+<select class="select" id="sort" aria-label="Sort items"><option value="newest">Newest found</option><option value="oldest">Oldest found</option><option value="priceAsc">Price: low to high</option><option value="priceDesc">Price: high to low</option><option value="seen">Last seen</option><option value="name">Name A–Z</option></select>
+<div class="segmented" aria-label="View mode"><button id="galleryBtn" aria-pressed="true">Gallery</button><button id="tableBtn" aria-pressed="false">Table</button></div>
+<button class="secondary" id="export">Export CSV</button>
+</div>
+<div class="summary"><span id="count" aria-live="polite"></span><span id="shown"></span></div>
+<div id="empty" class="empty" hidden><h3 id="emptyTitle"></h3><div id="emptyText"></div></div>
+<div id="gallery" class="gallery"></div>
+<div id="tableWrap" class="table-wrap" hidden><table><thead><tr><th>Image</th><th>Item</th><th>Price</th><th>First seen</th><th>Last in stock</th><th>Status</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<button id="more" class="more" hidden>Show more items</button>
+<div class="footer">To refresh the inventory, run Update.bat. Availability and prices reflect the latest successful scan; verify before purchasing.</div>
+</main>
+<script id="db" type="application/json">__PRODUCT_DATABASE__</script>
+<script>
+"use strict";
+const db = JSON.parse(document.getElementById("db").textContent);
+const products = Object.values(db.products || {});
+const $ = id => document.getElementById(id);
+const fmt = value => {
+  if (!value) return '—';
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+};
+const fmtTime = value => new Date(value).toLocaleString();
+const money = amount => amount == null || amount === '' ? '—' : '$' + Number(amount).toFixed(2);
+const isNew = p => Boolean(db.last_scan && p.first_seen === db.last_scan);
+const isRestock = p => Boolean(db.last_scan && p.last_restocked === db.last_scan);
+const historyFor = p => Array.isArray(p.price_history) ? p.price_history : [];
+const cents = price => Math.round(Number(price)*100);
+function latestPriceChange(p){
+ const h=historyFor(p);
+ if(h.length<2)return null;
+ const entry=h[h.length-1], delta=cents(entry.price)-cents(h[h.length-2].price);
+ return delta ? {delta, observed_at:entry.observed_at} : null;
+}
+function changedThisScan(p){
+ const change=latestPriceChange(p);
+ return Boolean(change&&db.last_scan&&change.observed_at===db.last_scan);
+}
+function droppedThisScan(p){
+ const change=latestPriceChange(p);
+ return Boolean(change&&change.delta<0&&db.last_scan&&change.observed_at===db.last_scan);
+}
+function deltaText(delta){return (delta<0?'−':'+')+money(Math.abs(delta)/100);}
+function observedLabel(point){
+ if(!point.observed_at)return 'Earlier saved price (date unknown)';
+ const date=new Date(point.observed_at);
+ if(Number.isNaN(date.getTime()))return 'Date unknown';
+ return fmtTime(point.observed_at)+(point.source==='legacy'?' · saved baseline':'');
+}
+const el = (tag,cls,text) => { const node=document.createElement(tag); if(cls)node.className=cls; if(text!=null)node.textContent=text; return node; };
+function priceDisplay(p){
+ const wrap=el('div','price-main');wrap.append(el('span','price',money(p.price)));
+ const change=latestPriceChange(p);
+ if(change){
+   const down=change.delta<0,badge=el('span','price-change '+(down?'drop':'rise'));
+   badge.append(el('span','arrow',down?'↓':'↑'),el('span','',money(Math.abs(change.delta)/100)));
+   const description='Last observed price '+(down?'drop':'increase')+': '+deltaText(change.delta)+(change.observed_at?' · '+fmtTime(change.observed_at):'');
+   badge.title=description;badge.setAttribute('aria-label',description);wrap.append(badge);
+ }
+ return wrap;
+}
+function priceHistory(p){
+ const history=historyFor(p);if(history.length<2)return null;
+ const details=el('details','price-history');
+ details.append(el('summary','', 'Price history ('+history.length+')'));
+ const list=el('div','history-list');
+ // Newest first; calculate each change against the immediately preceding observation.
+ for(let i=history.length-1;i>=0;i--){
+   const point=history[i],entry=el('div','history-entry');
+   const info=el('div');info.append(el('div','history-date',observedLabel(point)));
+   if(i===0)info.append(el('div','history-date','Initial saved price'));
+   const amount=el('div');amount.append(el('div','history-value',money(point.price)));
+   if(i>0){
+     const previous=cents(history[i-1].price),delta=cents(point.price)-previous;
+     if(delta)amount.append(el('div','history-delta '+(delta<0?'drop':'rise'),deltaText(delta)));
+   }
+   entry.append(info,amount);list.append(entry);
+ }
+ details.append(list);return details;
+}
+function link(p,cls,text){if(!p.url)return el('span',cls,text);const a=el('a',cls,text);a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';return a;}
+function pic(p,cls){const img=el('img',cls);img.alt=p.name;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>{img.hidden=true;});if(p.image)img.src=p.image;else img.hidden=true;return img;}
+function metadataNote(p){return p.missing_metadata?.length?'Not refreshed: '+p.missing_metadata.join(', '):'';}
+function badge(p){return el('span','pill '+(p.status==='in_stock'?'on':'off'),p.status==='in_stock'?'In stock':'Out of stock');}
+function tags(p){const wrap=el('div','tags');wrap.append(badge(p));if(isNew(p))wrap.append(el('span','pill new','New'));if(isRestock(p))wrap.append(el('span','pill restocked','Restocked'));return wrap;}
+function dateRow(label,value){const row=el('div');row.append(el('span','',label));const t=el('time','',fmt(value));if(value){t.dateTime=value;t.title=fmtTime(value);}row.append(t);return row;}
+function card(p){const node=el('article','product '+(p.status==='out_of_stock'?'off':'on')); const media=link(p,'media');media.append(el('span','fallback','Image unavailable'),pic(p),tags(p));node.append(media);const details=el('div','details');details.append(link(p,'name',p.name));const row=el('div','price-row');row.append(priceDisplay(p),el('span','condition',p.condition||''));details.append(row);const history=priceHistory(p);if(history)details.append(history);if(metadataNote(p))details.append(el('div','reason',metadataNote(p)));const dates=el('div','dateblock');dates.append(dateRow('First seen',p.first_seen),dateRow('Last in stock',p.last_seen));details.append(dates);if(p.status==='out_of_stock')details.append(el('div','reason',p.stock_reason));node.append(details);return node;}
+function row(p){const tr=el('tr',p.status==='out_of_stock'?'off':'');const image=el('td');const a=link(p);a.append(pic(p,'thumb'));image.append(a);const item=el('td');item.append(link(p,'name',p.name));if(p.condition)item.append(el('div','condition',p.condition));if(metadataNote(p))item.append(el('div','reason',metadataNote(p)));const state=el('td');state.append(tags(p));if(p.status==='out_of_stock')state.append(el('div','reason',p.stock_reason));const priceCell=el('td');priceCell.append(priceDisplay(p));const history=priceHistory(p);if(history)priceCell.append(history);tr.append(image,item,priceCell,el('td','date',fmt(p.first_seen)),el('td','date',fmt(p.last_seen)),state);return tr;}
+function compareDate(a,b,key,dir){return dir*(String(a[key]||'').localeCompare(String(b[key]||'')));}
+const rank=(a,b)=>(a.rank??999999)-(b.rank??999999);
+let mode='gallery',limit=120,current=[];
+function filter(){
+ const q=$('search').value.trim().toLowerCase(), status=$('status').value;
+ current=products.filter(p=>(!q || (p.name+' '+p.id+' '+(p.condition||'')).toLowerCase().includes(q)) && (status==='all'||(status==='new'?isNew(p):status==='restocked'?isRestock(p):status==='price_changed'?changedThisScan(p):status==='price_dropped'?droppedThisScan(p):p.status===status)));
+ const s=$('sort').value;
+ current.sort((a,b)=>{
+   let c=0;
+   if(s==='newest')c=compareDate(a,b,'first_seen',-1);
+   else if(s==='oldest')c=compareDate(a,b,'first_seen',1);
+   else if(s==='seen')c=compareDate(a,b,'last_seen',-1);
+   else if(s==='name')c=a.name.localeCompare(b.name);
+   else if(s==='priceAsc'||s==='priceDesc'){const av=a.price==null?null:Number(a.price),bv=b.price==null?null:Number(b.price);c=av==null?(bv==null?0:1):bv==null?-1:(av-bv)*(s==='priceAsc'?1:-1);}
+   return c||rank(a,b)||a.id.localeCompare(b.id);
+ });
+ draw();
+}
+function draw(){
+ const visible=current.slice(0,limit);
+ $('count').textContent=current.length.toLocaleString()+' matching items';
+ $('shown').textContent=current.length>visible.length?'Showing '+visible.length.toLocaleString()+' of '+current.length.toLocaleString():'';
+ $('empty').hidden=!!visible.length;
+ $('emptyTitle').textContent=db.last_scan?'No matching items':'No inventory yet';
+ $('emptyText').textContent=db.last_scan?'Try a different search or stock filter.':'Double-click Update.bat to retrieve your first set of merchandise.';
+ $('gallery').hidden=mode!=='gallery'||!visible.length;
+ $('tableWrap').hidden=mode!=='table'||!visible.length;
+ $('gallery').replaceChildren();$('tbody').replaceChildren();
+ if(visible.length){const fragment=document.createDocumentFragment();for(const p of visible)fragment.append(mode==='gallery'?card(p):row(p));$(mode==='gallery'?'gallery':'tbody').append(fragment);}
+ $('more').hidden=current.length<=limit;
+}
+$('statTotal').textContent=products.length.toLocaleString();
+$('statIn').textContent=products.filter(p=>p.status==='in_stock').length.toLocaleString();
+$('statOut').textContent=products.filter(p=>p.status==='out_of_stock').length.toLocaleString();
+$('statNew').textContent=products.filter(isNew).length.toLocaleString();
+if(db.last_scan)$('stamp').textContent='Last scan: '+fmtTime(db.last_scan)+' · '+db.pages+' page'+(db.pages===1?'':'s');
+for (const id of ['search','status','sort'])$(id).addEventListener(id==='search'?'input':'change',()=>{limit=120;filter();});
+for(const [id,view] of [['galleryBtn','gallery'],['tableBtn','table']])$(id).addEventListener('click',()=>{mode=view;$('galleryBtn').setAttribute('aria-pressed',mode==='gallery');$('tableBtn').setAttribute('aria-pressed',mode==='table');draw();});
+$('more').addEventListener('click',()=>{limit+=120;draw();});
+$('export').addEventListener('click',()=>{
+ const headers=['Product ID','Item','Price USD','Condition','First Seen','Last In Stock','Status','Status Reason','Product URL','Image URL'];
+ const safeCell=x=>{let v=String(x??'');if(/^[=+@-]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
+ const data=[headers,...current.map(p=>[p.id,p.name,p.price,p.condition,p.first_seen,p.last_seen,p.status,p.stock_reason,p.url,p.image])].map(r=>r.map(safeCell).join(',')).join('\r\n');
+ const blob=new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='sumi-merchandise.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+filter();
+</script>
+</body>
+</html>
