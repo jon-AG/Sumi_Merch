@@ -1,2 +1,2 @@
-# Sum_Merch
+# Sumi_Merch
 Checks for New Sumi Merch!
