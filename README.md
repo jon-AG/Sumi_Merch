@@ -91,9 +91,10 @@ If you'd like to watch the browser during a scan, run
 
 | File | Description |
 | --- | --- |
-| `tracker.py` | Browser automation, HTML parsing, and inventory management |
-| `dashboard_template.html` | Dashboard layout and functionality |
-| `products.json` | Persistent merchandise database |
+| `src/tracker.py` | Browser automation, HTML parsing, and inventory management |
+| `src/__init__.py` | Python package marker |
+| `templates/dashboard_template.html` | Dashboard layout and functionality |
+| `data/products.json` | Persistent merchandise database |
 | `index.html` | Generated interactive dashboard |
 | `.github/workflows/main.yml` | Automated scans and website deployment |
 | `assets/` | Project images and GIFs |
@@ -202,59 +203,68 @@ Run these commands from the project directory.
 ### Standard headless scan
 
 ```bash
-python tracker.py
+python -m src.tracker
 ```
 
 ### Visible browser scan
 
 ```bash
-python tracker.py --visible
+python -m src.tracker --visible
 ```
 
 ### Select Chrome
 
 ```bash
-python tracker.py --browser chrome
+python -m src.tracker --browser chrome
 ```
 
 ### Select Edge
 
 ```bash
-python tracker.py --browser edge
+python -m src.tracker --browser edge
 ```
 
 ### Increase navigation delay
 
 ```bash
-python tracker.py --delay 5
+python -m src.tracker --delay 5
 ```
 
 ### Regenerate dashboard without scanning
 
 ```bash
-python tracker.py --render-only
+python -m src.tracker --render-only
 ```
 
 ### Inspect a saved HTML page
 
 ```bash
-python tracker.py --inspect-html "page1.html"
+python -m src.tracker --inspect-html "page1.html"
 ```
 
 ### Import previously saved HTML pages
 
 ```bash
-python tracker.py --html-files "page1.html" "page2.html"
+python -m src.tracker --html-files "page1.html" "page2.html"
 ```
+
+### Use an isolated output directory
+
+```bash
+python -m src.tracker --output-dir "test-output" --render-only
+```
+
+The normal database lives at `data/products.json`. An external output directory
+keeps its own `products.json` and `index.html` directly inside that directory.
 
 ## 📖 Data Persistence — No Forgetting!
 
-`products.json` stores the merchandise database and tracking history.
+`data/products.json` stores the merchandise database and tracking history.
 
 GitHub Actions automatically commits the updated database and dashboard
 after successful scans, allowing future scans to retain previous data.
 
-Please don't delete `products.json` unless you intend to reset all
+Please don't delete `data/products.json` unless you intend to reset all
 tracking data.
 
 Backing up this file is recommended before upgrading or modifying the

@@ -18,7 +18,7 @@ from urllib.parse import parse_qs, urlencode, urljoin, urlparse
 BASE = "https://goodsrepublic.com"
 SEARCH_URL = BASE + "/product/text_search.html"
 QUERY = "Sakurasawa Sumi"
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 
 
@@ -459,13 +459,14 @@ def atomic_write(path, content):
 def render(db):
     # Escape closing script tags and HTML delimiters in the embedded data.
     data = json.dumps(db, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-    template = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
+    template = (ROOT / "templates" / "dashboard_template.html").read_text(encoding="utf-8")
     return template.replace("__PRODUCT_DATABASE__", data)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=ROOT)
+    parser.add_argument("--output-dir", type=Path, default=ROOT,
+                        help="Output directory (default: project root, with database in data/).")
     parser.add_argument("--delay", type=float, default=3.0, help="Delay between browser navigations (minimum 2 seconds).")
     parser.add_argument("--browser", choices=["auto", "chrome", "edge"], default="auto",
                         help="Browser for online scans; auto tries installed Chrome then Edge.")
@@ -488,7 +489,11 @@ def main():
 
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    db_path, html_path = output / "products.json", output / "index.html"
+    # Keep the published dashboard at the repository root. Preserve the flat
+    # output layout when using an external --output-dir for isolated scans.
+    db_path = output / "data" / "products.json" if output == ROOT else output / "products.json"
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    html_path = output / "index.html"
     lock = output / ".update.lock"
     try:
         lock_handle = lock.open("x", encoding="utf-8")
