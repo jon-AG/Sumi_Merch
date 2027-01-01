@@ -6,18 +6,14 @@
 
 # Sumi Merch Tracker
 
-H-Hello! Welcome to my little merchandise tracker!
+Hello! Welcome to my little merchandise tracker!
 
 An automated merchandise tracker for Sakurasawa Sumi that monitors
-GoodsRepublic for new listings, price changes, restocks, and availability.
-
-I hope you find something you like!
+for new listings, price changes, restocks, and availability.
 
 ## Live Dashboard
 Automatically updated every day at 12:00 PM JST
 (7:00 PM PST / 8:00 PM PDT on the previous day).
-
-No installation is needed to browse the online dashboard.
 
 ## Features
 
@@ -35,7 +31,7 @@ No installation is needed to browse the online dashboard.
 - Automated daily scans through GitHub Actions
 - Automatic website deployment through GitHub Pages
 
-## 🤖 GitHub Actions & Pages
+## GitHub Actions & Pages
 
 Sumi Bot checks for merchandise automatically, so you don't need to
 leave your computer running!
