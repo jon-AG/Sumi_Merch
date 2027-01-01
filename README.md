@@ -1,4 +1,9 @@
 ![Sumi](assets/sumi.gif)
+
+<a href="https://jon-ag.github.io/Sumi_Merch/">
+  <img src="https://img.shields.io/badge/Click%20Here%20To%20Go%20Shopping!-EBA4BF?style=flat" width="280" alt="Click Here To Go Shopping!">
+</a>
+
 # Sumi Merch Tracker
 
 H-Hello! Welcome to my little merchandise tracker!
@@ -9,11 +14,6 @@ GoodsRepublic for new listings, price changes, restocks, and availability.
 I hope you find something you like!
 
 ## Live Dashboard
-
-<a href="https://jon-ag.github.io/Sumi_Merch/">
-  <img src="https://img.shields.io/badge/Click%20Here%20To%20Go%20Shopping!-EBA4BF?style=flat" height="42" alt="Click Here To Go Shopping!">
-</a>
-
 Automatically updated every day at 12:00 PM JST
 (7:00 PM PST / 8:00 PM PDT on the previous day).
 
