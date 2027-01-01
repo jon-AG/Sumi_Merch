@@ -1,8 +1,23 @@
 ![Sumi](assets/sumi.gif)
 # Sumi Merch Tracker
 
+H-Hello! Welcome to my little merchandise tracker!
+
 An automated merchandise tracker for Sakurasawa Sumi that monitors
 GoodsRepublic for new listings, price changes, restocks, and availability.
+
+I hope you find something you like!
+
+## Live Dashboard
+
+<a href="https://jon-ag.github.io/Sumi_Merch/">
+  <img src="https://img.shields.io/badge/Click%20Here%20To%20Go%20Shopping!-EBA4BF?style=flat" height="42" alt="Click Here To Go Shopping!">
+</a>
+
+Automatically updated every day at 12:00 PM JST
+(7:00 PM PST / 8:00 PM PDT on the previous day).
+
+No installation is needed to browse the online dashboard.
 
 ## Features
 
@@ -17,8 +32,46 @@ GoodsRepublic for new listings, price changes, restocks, and availability.
 - CSV export
 - Headless and visible browser modes
 - Persistent inventory history
+- Automated daily scans through GitHub Actions
+- Automatic website deployment through GitHub Pages
 
-## Requirements
+## 🤖 GitHub Actions & Pages
+
+Sumi Bot checks for merchandise automatically, so you don't need to
+leave your computer running!
+
+The workflow is triggered:
+
+- Every day at 12:00 PM JST
+- When changes are pushed to the main branch
+- Manually through the GitHub Actions tab
+
+The workflow contains two jobs:
+
+### Build
+
+1. Initialize a Windows runner.
+2. Install Python, Playwright, and timezone dependencies.
+3. Scan GoodsRepublic for merchandise.
+4. Update inventory and price history.
+5. Generate the HTML dashboard.
+6. Commit and push the updated files.
+7. Prepare and upload the website artifact.
+
+### Deploy
+
+1. Wait for the build job to complete successfully.
+2. Configure GitHub Pages.
+3. Deploy the uploaded website artifact.
+
+Concurrent workflow execution is restricted to prevent overlapping
+inventory updates and deployments.
+
+Automated commits display their timestamps in Pacific Time (PST/PDT).
+
+## Local Requirements
+
+Running the tracker locally is optional.
 
 - Python 3.10 or newer
 - Google Chrome or Microsoft Edge
@@ -35,7 +88,8 @@ GoodsRepublic for new listings, price changes, restocks, and availability.
 
 The dashboard automatically opens after a successful scan.
 
-To watch the browser during a scan, run `Update-Visible.bat` instead.
+If you'd like to watch the browser during a scan, run
+`Update-Visible.bat` instead.
 
 ## Project Structure
 
@@ -45,6 +99,8 @@ To watch the browser during a scan, run `Update-Visible.bat` instead.
 | `dashboard_template.html` | Dashboard layout and functionality |
 | `products.json` | Persistent merchandise database |
 | `index.html` | Generated interactive dashboard |
+| `.github/workflows/main.yml` | Automated scans and website deployment |
+| `assets/` | Project images and GIFs |
 | `Setup.bat` | Dependency installation and initial setup |
 | `Update.bat` | Headless merchandise scan |
 | `Update-Visible.bat` | Merchandise scan with a visible browser |
@@ -64,8 +120,8 @@ Edge.
 8. Update merchandise availability and price history.
 9. Generate the updated HTML dashboard.
 
-Temporary browser profiles and HTML snapshots are cleaned up automatically
-after a normal scan.
+Temporary browser profiles and HTML snapshots are cleaned up
+automatically after a normal scan.
 
 ## Merchandise Tracking
 
@@ -85,13 +141,13 @@ The database records:
 - Availability status
 - Price history
 
-First seen refers to when the tracker first discovered an item, not when
-GoodsRepublic originally listed it.
+First seen refers to when the tracker first discovered an item,
+not when GoodsRepublic originally listed it.
 
 ## Price History
 
-The tracker records the initial observed price and every subsequent price
-change detected during a successful scan.
+I keep track of previous prices too, so we can see if something goes
+on sale!
 
 - A red downward arrow indicates the most recent price drop.
 - A blue upward arrow indicates the most recent price increase.
@@ -124,14 +180,15 @@ If a scan fails, the previous inventory is preserved.
 Previously tracked products that disappear from the complete search
 results are marked as presumed out of stock rather than deleted.
 
-Restocked products retain their original first-seen dates and price history.
+Restocked products retain their original first-seen dates and
+price history.
 
 ## Browser Behavior
 
 Headless mode is enabled by default.
 
-The tracker runs Chrome or Edge using a separate temporary browser session
-without accessing existing browser profiles, cookies, or open tabs.
+The tracker runs Chrome or Edge using a separate temporary browser
+session without accessing existing browser profiles, cookies, or open tabs.
 
 The default delay between page navigations is three seconds, with a
 minimum of two seconds.
@@ -194,30 +251,38 @@ python tracker.py --inspect-html "page1.html"
 python tracker.py --html-files "page1.html" "page2.html"
 ```
 
-## Data Persistence
+## 📖 Data Persistence — No Forgetting!
 
 `products.json` stores the merchandise database and tracking history.
 
-Do not delete this file unless you intend to reset all tracking data.
+GitHub Actions automatically commits the updated database and dashboard
+after successful scans, allowing future scans to retain previous data.
+
+Please don't delete `products.json` unless you intend to reset all
+tracking data.
 
 Backing up this file is recommended before upgrading or modifying the
 tracker.
 
 ## Testing and Limitations
 
-Pagination, inventory validation, price history, and temporary file
-cleanup have been tested using simulated browser pages.
-
-Live website changes or access restrictions may affect scanning.
-
-Product images are loaded from GoodsRepublic and may become unavailable
-if the original images are removed.
+- Pagination, inventory validation, price history, and temporary file
+  cleanup have been tested using simulated browser pages.
+- GitHub Actions inventory updates and GitHub Pages deployment have
+  been successfully tested.
+- Live website changes or access restrictions may affect scanning.
+- Scheduled runs may be delayed depending on GitHub Actions availability.
+- Product images are loaded from GoodsRepublic and may become unavailable
+  if the original images are removed.
 
 ## Future Development
 
-- GitHub Actions automation
-- GitHub Pages dashboard hosting
 - Additional merchandise websites
 - Combined multi-store dashboard
 - Filtering by source website
 - Cross-store price comparisons
+
+---
+
+Thank you for visiting!
+— Sumi ♡
