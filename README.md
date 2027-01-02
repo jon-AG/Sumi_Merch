@@ -293,6 +293,29 @@ tracker.
 - Product images are loaded from GoodsRepublic and may become unavailable
   if the original images are removed.
 
+## AmiAmi Diagnostic Probe (Development)
+
+AmiAmi is being tested separately from the live GoodsRepublic tracker. From
+the project directory, run:
+
+```bash
+python -m src.scrapers.amiami
+```
+
+The probe opens the Sumi search in installed Chrome (visible by default),
+using a temporary profile. It saves the rendered first page and an extracted
+JSON preview under a new timestamped folder in `diagnostics/amiami/`.
+It does not update the main merchandise database or dashboard. Pagination
+and the no-visible-availability-tag assumption still need live validation.
+
+For offline parsing, run:
+
+```bash
+python -m src.scrapers.amiami --html-file "path/to/search_page.html"
+```
+
+Use `--headless` for headless mode or `--browser edge` for installed Edge.
+
 ## Future Development
 
 - Additional merchandise websites
