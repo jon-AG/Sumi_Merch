@@ -204,6 +204,8 @@ def parse_page(html, expected_page=None):
         sold = card.find(lambda n: n.has_class("product_thumbnail_sold_out")) is not None
         used = card.find(lambda n: n.has_class("product_thumbnail_used")) is not None
         restocked = card.find(lambda n: n.has_class("product_thumbnail_restocked")) is not None
+        exclusive = card.find(lambda n: n.has_class("thumbnail_exclusive_info")
+                              and n.has_class("ribbon_exclusive_item")) is not None
         if not pid.isdigit():
             raise ScanError(f"Invalid product ID: {pid!r}.")
         name = product_name(title, img, link)
@@ -222,6 +224,7 @@ def parse_page(html, expected_page=None):
             "id": pid, "name": name, "image": image_url,
             "url": item_url, "price": amount, "condition": "Used" if used else "",
             "sold_out": sold, "site_restocked": restocked, "missing_metadata": missing,
+            "exclusive": exclusive,
         })
     if not records and total > 0:
         raise ScanError("Unexpected empty results page.")
@@ -423,6 +426,7 @@ def merge_db(db, rows, pages, stamp):
             "url": row["url"] or old.get("url") or "",
             "missing_metadata": row.get("missing_metadata", []),
             "condition": row["condition"], "status": status,
+            "exclusive": row["exclusive"],
             "last_checked": stamp, "rank": rank,
             "stock_reason": "Sold out label" if row["sold_out"] else "Available in search",
         })

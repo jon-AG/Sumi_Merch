@@ -20,6 +20,7 @@ Automatically updated every day at 12:00 PM JST
 - Automatic merchandise discovery
 - Dynamic pagination
 - In-stock and out-of-stock tracking
+- Exclusive merchandise labels in gallery, table, and CSV export
 - Price change history
 - Price drop and increase indicators
 - Interactive HTML dashboard
@@ -132,11 +133,15 @@ The database records:
 - Product link
 - Latest known USD price
 - Condition
+- Exclusive label (when observed in a scan)
 - First-seen date
 - Last in-stock date
 - Restock date
 - Availability status
 - Price history
+
+Exclusive is independent of stock status. Existing products receive their
+exclusive status when next observed; missing items retain their last observed label.
 
 First seen refers to when the tracker first discovered an item,
 not when GoodsRepublic originally listed it.
