@@ -140,6 +140,9 @@ The database records:
 - Availability status
 - Price history
 
+The **Exclusive only** checkbox can be combined with stock, price, text search,
+and sorting filters. Only products with a confirmed Exclusive label match it.
+
 Exclusive is independent of stock status. Existing products receive their
 exclusive status when next observed; missing items retain their last observed label.
 
