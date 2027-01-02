@@ -44,7 +44,7 @@ main{max-width:1480px;margin:auto;padding:30px 32px 56px}.heading{display:flex;a
 <div class="stats"><div class="stat"><span>Total tracked</span><strong id="statTotal">0</strong></div><div class="stat in"><span>In stock</span><strong id="statIn">0</strong></div><div class="stat"><span>Out of stock</span><strong id="statOut">0</strong></div><div class="stat new"><span>New this scan</span><strong id="statNew">0</strong></div></div>
 <div class="toolbar">
 <input class="input" type="search" id="search" placeholder="Search merchandise…" aria-label="Search products">
-<select class="select" id="status" aria-label="Filter products"><option value="in_stock">In stock</option><option value="all">All tracked</option><option value="out_of_stock">Out of stock</option><option value="new">New this scan</option><option value="restocked">Restocked this scan</option><option value="price_changed">Price changed this scan</option><option value="price_dropped">Price dropped this scan</option><option value="price_increased">Price increased this scan</option><option value="last_price_drop">Last price change: drop</option><option value="last_price_increase">Last price change: increase</option></select>
+<select class="select" id="status" aria-label="Filter products"><option value="in_stock">In stock</option><option value="all">All tracked</option><option value="out_of_stock">Out of stock</option><option value="new">New this scan</option><option value="restocked">Restocked this scan</option><option value="last_price_drop">Last price change: drop</option><option value="last_price_increase">Last price change: increase</option></select>
 <select class="select" id="sort" aria-label="Sort items"><option value="newest">Newest found</option><option value="oldest">Oldest found</option><option value="priceAsc">Price: low to high</option><option value="priceDesc">Price: high to low</option><option value="seen">Last seen</option><option value="name">Name A–Z</option></select>
 <label class="exclusive-filter"><input type="checkbox" id="exclusiveOnly">Exclusive only</label>
 <div class="segmented" aria-label="View mode"><button id="galleryBtn" aria-pressed="true">Gallery</button><button id="tableBtn" aria-pressed="false">Table</button></div>
@@ -80,26 +80,11 @@ function latestPriceChange(p){
  const entry=h[h.length-1], delta=cents(entry.price)-cents(h[h.length-2].price);
  return delta ? {delta, observed_at:entry.observed_at} : null;
 }
-function changedThisScan(p){
- const change=latestPriceChange(p);
- return Boolean(change&&db.last_scan&&change.observed_at===db.last_scan);
-}
-function droppedThisScan(p){
- const change=latestPriceChange(p);
- return Boolean(change&&change.delta<0&&db.last_scan&&change.observed_at===db.last_scan);
-}
-function increasedThisScan(p){
- const change=latestPriceChange(p);
- return Boolean(change&&change.delta>0&&db.last_scan&&change.observed_at===db.last_scan);
-}
 function matchesStatus(p,status){
  switch(status){
    case 'all': return true;
    case 'new': return isNew(p);
    case 'restocked': return isRestock(p);
-   case 'price_changed': return changedThisScan(p);
-   case 'price_dropped': return droppedThisScan(p);
-   case 'price_increased': return increasedThisScan(p);
    case 'last_price_drop': return (latestPriceChange(p)?.delta??0)<0;
    case 'last_price_increase': return (latestPriceChange(p)?.delta??0)>0;
    default: return p.status===status;

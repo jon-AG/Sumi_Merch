@@ -30,8 +30,6 @@ test('latest price drop and increase include earlier scans', () => {
   assert.equal(match(drop, 'last_price_increase'), false);
   assert.equal(match(rise, 'last_price_increase'), true);
   assert.equal(match(rise, 'last_price_drop'), false);
-  assert.equal(match(drop, 'price_dropped'), false);
-  assert.equal(match(rise, 'price_increased'), false);
 });
 
 test('latest change, not any historical change, determines direction', () => {
@@ -40,21 +38,18 @@ test('latest change, not any historical change, determines direction', () => {
   assert.equal(match(product([20, 15, 17]), 'last_price_drop'), false);
 });
 
-test('this-scan filters distinguish direction and preserve original behavior', () => {
+test('changes from the current scan also match the latest direction filters', () => {
   const drop = product([20, 15], lastScan);
   const rise = product([15, 20], lastScan);
-  assert.equal(match(drop, 'price_dropped'), true);
-  assert.equal(match(drop, 'price_increased'), false);
-  assert.equal(match(rise, 'price_increased'), true);
-  assert.equal(match(rise, 'price_dropped'), false);
-  assert.equal(match(drop, 'price_changed'), true);
-  assert.equal(match(rise, 'price_changed'), true);
+  assert.equal(match(drop, 'last_price_drop'), true);
+  assert.equal(match(drop, 'last_price_increase'), false);
+  assert.equal(match(rise, 'last_price_increase'), true);
+  assert.equal(match(rise, 'last_price_drop'), false);
 });
 
 test('no recorded price change means no price filter match', () => {
   for (const p of [{}, product([]), product([20]), product([20, 20], lastScan)]) {
-    for (const s of ['last_price_drop', 'last_price_increase', 'price_dropped',
-                     'price_increased', 'price_changed']) {
+    for (const s of ['last_price_drop', 'last_price_increase']) {
       assert.equal(match(p, s), false);
     }
   }
@@ -72,8 +67,11 @@ test('existing stock and discovery filters still work', () => {
 });
 
 test('new dropdown values are connected to the actual filter', () => {
-  for (const value of ['last_price_drop', 'last_price_increase', 'price_increased']) {
+  for (const value of ['last_price_drop', 'last_price_increase']) {
     assert.ok(template.includes('<option value="' + value + '">'));
+  }
+  for (const value of ['price_changed', 'price_dropped', 'price_increased']) {
+    assert.ok(!template.includes('<option value="' + value + '">'));
   }
   assert.ok(template.includes('&& matchesStatus(p,status)'));
 });

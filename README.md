@@ -162,9 +162,6 @@ on sale!
 
 Users can filter the dashboard by:
 
-- Price changed this scan
-- Price dropped this scan
-- Price increased this scan
 - Last price change: drop (includes earlier scans)
 - Last price change: increase (includes earlier scans)
 
