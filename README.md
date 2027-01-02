@@ -20,6 +20,7 @@ Automatically updated every day at 12:00 PM JST
 - Automatic merchandise discovery
 - Dynamic pagination
 - In-stock and out-of-stock tracking
+- Exclusive merchandise labels in gallery, table, and CSV export
 - Price change history
 - Price drop and increase indicators
 - Interactive HTML dashboard
@@ -91,9 +92,10 @@ If you'd like to watch the browser during a scan, run
 
 | File | Description |
 | --- | --- |
-| `tracker.py` | Browser automation, HTML parsing, and inventory management |
-| `dashboard_template.html` | Dashboard layout and functionality |
-| `products.json` | Persistent merchandise database |
+| `src/tracker.py` | Browser automation, HTML parsing, and inventory management |
+| `src/__init__.py` | Python package marker |
+| `templates/dashboard_template.html` | Dashboard layout and functionality |
+| `data/products.json` | Persistent merchandise database |
 | `index.html` | Generated interactive dashboard |
 | `.github/workflows/main.yml` | Automated scans and website deployment |
 | `assets/` | Project images and GIFs |
@@ -131,11 +133,18 @@ The database records:
 - Product link
 - Latest known USD price
 - Condition
+- Exclusive label (when observed in a scan)
 - First-seen date
 - Last in-stock date
 - Restock date
 - Availability status
 - Price history
+
+The **Exclusive only** checkbox can be combined with stock, price, text search,
+and sorting filters. Only products with a confirmed Exclusive label match it.
+
+Exclusive is independent of stock status. Existing products receive their
+exclusive status when next observed; missing items retain their last observed label.
 
 First seen refers to when the tracker first discovered an item,
 not when GoodsRepublic originally listed it.
@@ -153,8 +162,12 @@ on sale!
 
 Users can filter the dashboard by:
 
-- Price changed this scan
-- Price dropped this scan
+- Last price change: drop (includes earlier scans)
+- Last price change: increase (includes earlier scans)
+
+The last-price-change filters use the same most recent recorded change as
+the red and blue price indicators. Items with no recorded change are excluded.
+These price filters include any stock status.
 
 Price changes that occurred before tracking began cannot be recovered.
 
@@ -202,59 +215,68 @@ Run these commands from the project directory.
 ### Standard headless scan
 
 ```bash
-python tracker.py
+python -m src.tracker
 ```
 
 ### Visible browser scan
 
 ```bash
-python tracker.py --visible
+python -m src.tracker --visible
 ```
 
 ### Select Chrome
 
 ```bash
-python tracker.py --browser chrome
+python -m src.tracker --browser chrome
 ```
 
 ### Select Edge
 
 ```bash
-python tracker.py --browser edge
+python -m src.tracker --browser edge
 ```
 
 ### Increase navigation delay
 
 ```bash
-python tracker.py --delay 5
+python -m src.tracker --delay 5
 ```
 
 ### Regenerate dashboard without scanning
 
 ```bash
-python tracker.py --render-only
+python -m src.tracker --render-only
 ```
 
 ### Inspect a saved HTML page
 
 ```bash
-python tracker.py --inspect-html "page1.html"
+python -m src.tracker --inspect-html "page1.html"
 ```
 
 ### Import previously saved HTML pages
 
 ```bash
-python tracker.py --html-files "page1.html" "page2.html"
+python -m src.tracker --html-files "page1.html" "page2.html"
 ```
+
+### Use an isolated output directory
+
+```bash
+python -m src.tracker --output-dir "test-output" --render-only
+```
+
+The normal database lives at `data/products.json`. An external output directory
+keeps its own `products.json` and `index.html` directly inside that directory.
 
 ## 📖 Data Persistence — No Forgetting!
 
-`products.json` stores the merchandise database and tracking history.
+`data/products.json` stores the merchandise database and tracking history.
 
 GitHub Actions automatically commits the updated database and dashboard
 after successful scans, allowing future scans to retain previous data.
 
-Please don't delete `products.json` unless you intend to reset all
+Please don't delete `data/products.json` unless you intend to reset all
 tracking data.
 
 Backing up this file is recommended before upgrading or modifying the

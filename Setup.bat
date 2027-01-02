@@ -15,7 +15,7 @@ echo Installing browser control support...
 if errorlevel 1 goto :failed
 echo Browser support installed. Use installed Google Chrome or Microsoft Edge.
 echo Creating or refreshing the local dashboard without scraping...
-%PY% tracker.py --render-only
+%PY% -m src.tracker --render-only
 if errorlevel 1 goto :failed
 echo.
 echo Setup complete! Double-click Update.bat whenever you want to scan.

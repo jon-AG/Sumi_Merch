@@ -12,10 +12,10 @@ if not defined PY goto :nopy
 if errorlevel 1 goto :nopy
 if /I "%~1"=="--visible" (
   echo Opening a visible browser to scan GoodsRepublic.
-  %PY% tracker.py --visible
+  %PY% -m src.tracker --visible
 ) else (
   echo Scanning GoodsRepublic in a headless browser. No browser window will open during the scan.
-  %PY% tracker.py
+  %PY% -m src.tracker
 )
 if errorlevel 1 goto :failed
 start "" "%~dp0index.html"
