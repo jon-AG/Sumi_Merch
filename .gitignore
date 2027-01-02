@@ -1,4 +1,0 @@
-# Local diagnostic captures and Python caches
-diagnostics/
-__pycache__/
-*.py[cod]

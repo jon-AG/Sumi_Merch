@@ -293,40 +293,6 @@ tracker.
 - Product images are loaded from GoodsRepublic and may become unavailable
   if the original images are removed.
 
-## AmiAmi Diagnostic Scan (Development)
-
-AmiAmi is being tested separately from the live GoodsRepublic tracker. From
-the project directory, run:
-
-```bash
-python -m src.scrapers.amiami
-```
-
-The scanner opens the Sumi search in installed Chrome (visible by default),
-using a temporary profile, and follows AmiAmi's `pagecnt` parameter for each
-additional page. It verifies the search phrase, selected availability filters,
-current page number, contiguous result ranges, consistent totals, and unique
-product codes. It saves the rendered pages and a JSON preview under a new
-timestamped folder in `diagnostics/amiami/`. Only a fully validated search is
-marked `complete_scan: true`. An unrecognized empty-result layout stops safely.
-
-For a broader diagnostic test only:
-
-```bash
-python -m src.scrapers.amiami --query "rent a girlfriend"
-```
-
-To inspect one saved HTML page or validate multiple saved pages in order:
-
-```bash
-python -m src.scrapers.amiami --html-file "path/to/search_page.html"
-python -m src.scrapers.amiami --html-files "page1.html" "page2.html"
-```
-
-Use `--headless` for headless mode or `--browser edge` for installed Edge.
-The diagnostic never updates the main merchandise database or dashboard.
-Live multi-page navigation requires testing.
-
 ## Future Development
 
 - Additional merchandise websites
