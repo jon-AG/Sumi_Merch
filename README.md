@@ -161,6 +161,13 @@ Users can filter the dashboard by:
 
 - Price changed this scan
 - Price dropped this scan
+- Price increased this scan
+- Last price change: drop (includes earlier scans)
+- Last price change: increase (includes earlier scans)
+
+The last-price-change filters use the same most recent recorded change as
+the red and blue price indicators. Items with no recorded change are excluded.
+These price filters include any stock status.
 
 Price changes that occurred before tracking began cannot be recovered.
 
